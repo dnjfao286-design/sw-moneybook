@@ -618,6 +618,7 @@
         memo: $('fMemo').value.trim()
       };
       if (editingId) payload.id = editingId;
+      var wasEdit = !!editingId;
       busy = true;
       $('entrySave').disabled = true;
       api(payload).then(function (res) {
@@ -626,7 +627,7 @@
           state = res.state;
           closeEntry();
           renderAll();
-          toast(editingId ? '수정했어요 ✓' : '저장했어요 ✓');
+          toast(wasEdit ? '수정했어요 ✓' : '저장했어요 ✓');
         } else if (res && res.reason === 'WRONG_PIN') {
           closeEntry(); showLock(); showLockError('비밀번호가 만료됐어요. 다시 입력해 주세요.');
         } else {
