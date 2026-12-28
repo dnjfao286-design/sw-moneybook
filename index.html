@@ -661,7 +661,7 @@
       $('appTitle').textContent = st.appName || '승우의 가계부';
       $('appSub').textContent = 'v' + (st.version || APP_VERSION) + ' · 카드사 문자 자동연동';
       writeCache(st);
-      if (tab === 'home' || !tab) showTab(tab || 'home', true); else render();
+      showTab(tab || 'home');
     }
     function refreshState(ym) {
       return api({ action: 'getState', pin: pin, ym: ym || curYm }).then(function (res) {
