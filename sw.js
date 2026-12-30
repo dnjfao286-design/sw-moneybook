@@ -1,5 +1,5 @@
 /* 승우의 가계부 v2 PWA 서비스 워커 — no-store 네트워크 우선, 오프라인 폴백 */
-var CACHE_NAME = 'sw-moneybook-v2';
+var CACHE_NAME = 'sw-moneybook-v3';
 var PRECACHE = ['./', './index.html', './manifest.json', './version.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (event) {
